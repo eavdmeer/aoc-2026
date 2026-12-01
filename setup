@@ -34,6 +34,6 @@ touch example.txt data.txt
 editor=gvim
 which "$editor" >& /dev/null || editor=mvim
 
-"$editor" -p example.txt visual.txt data.txt
+"$editor" -p description.txt example.txt data.txt
 "$editor" index.js
 
