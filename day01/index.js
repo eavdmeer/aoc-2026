@@ -15,9 +15,7 @@ function solve1(data)
 {
   debug({ data });
   const m = new Map();
-  data
-    .map(Number)
-    .forEach(v => m.set(v, (m.get(v) ?? 0) + 1));
+  data.forEach(v => m.set(v, (m.get(v) ?? 0) + 1));
 
   return [ ...m.entries() ]
     .sort((a, b) => b[1] - a[1])
@@ -30,9 +28,7 @@ function solve2(data)
   debug({ data });
 
   const m = new Map();
-  data
-    .map(Number)
-    .forEach(v => m.set(v, (m.get(v) ?? 0) + 1));
+  data.forEach(v => m.set(v, (m.get(v) ?? 0) + 1));
 
   return [ ...m.entries() ]
     .sort((a, b) => b[1] - a[1])
@@ -51,7 +47,8 @@ export default async function day01(target)
     .toString()
     .trim()
     .split(/\s*\n\s*/)
-    .filter(v => v);
+    .filter(v => v)
+    .map(Number);
 
   const part1 = solve1(data);
   const expect1a = 186276;
