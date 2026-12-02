@@ -55,17 +55,15 @@ function solve2(data)
   let cc = 'r';
   let d = 0;
 
-  let loops = data.length;
   let prg = data;
-  while (prg.length > 0 && loops > 0)
+  while (prg.length > 0)
   {
     const s = new Set(prg.split(''));
-    const match = m.get(cc).find(([ c ]) => s.has(c));
-    d += match[1];
-    prg = prg.replace(match[0], '');
-    cc = match[0];
-    debug({ match, prg, d, cc });
-    loops--;
+    const [ ch, dd ] = m.get(cc).find(([ c ]) => s.has(c));
+    d += dd;
+    prg = prg.replace(ch, '');
+    cc = ch;
+    debug({ ch, dd, prg, d, cc });
   }
 
   return d;
