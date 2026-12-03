@@ -37,27 +37,27 @@ export default async function dayxx(target)
     .filter(v => v);
 
   const part1 = solve1(data);
-  const expect1a = 0;
-  if (target.includes('example') && part1 !== expect1a)
+  const sol1a = 0;
+  if (target.includes('example') && part1 !== sol1a)
   {
-    throw new Error(`Invalid part 1 solution: ${part1}. Expecting; ${expect1a}`);
+    throw new Error(`Invalid part 1 solution: ${part1}. Expecting; ${sol1a}`);
   }
-  const expect1b = 0;
-  if (target === 'data.txt' && part1 !== expect1b)
+  const sol1b = 0;
+  if (target === 'data.txt' && part1 !== sol1b)
   {
-    throw new Error(`Invalid part 1 solution: ${part1}. Expecting; ${expect1b}`);
+    throw new Error(`Invalid part 1 solution: ${part1}. Expecting; ${sol1b}`);
   }
 
   const part2 = solve2(data);
-  const expect2a = 0;
-  if (target.includes('example') && part2 !== expect2a)
+  const sol2a = 0;
+  if (target.includes('example') && part2 !== sol2a)
   {
-    throw new Error(`Invalid part 2 solution: ${part2}. Expecting; ${expect2a}`);
+    throw new Error(`Invalid part 2 solution: ${part2}. Expecting; ${sol2a}`);
   }
-  const expect2b = 0;
-  if (target === 'data.txt' && part2 !== expect2b)
+  const sol2b = 0;
+  if (target === 'data.txt' && part2 !== sol2b)
   {
-    throw new Error(`Invalid part 2 solution: ${part2}. Expecting; ${expect2b}`);
+    throw new Error(`Invalid part 2 solution: ${part2}. Expecting; ${sol2b}`);
   }
 
   return { day: 'dayxx', part1, part2, duration: performance.now() - start };
