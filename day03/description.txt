@@ -133,3 +133,6 @@ This map contains 196 squares:
 #######
 Analyze your map again. Allowing for rotated squares, how many squares does the map contain?
 
+Your puzzle answer was 1147.
+
+Both parts of this puzzle are complete! They provide two gold stars: **
