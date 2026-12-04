@@ -14,55 +14,28 @@ if (process.argv[2])
 
 function shortest(bc)
 {
-  for (let i = 1; i <= bc.length; i++)
+  for (let len = 1; len <= bc.length; len++)
   {
-    let varCode = 1 + 'z'.charCodeAt(0);
-
-    const seg = bc
-      .substr(0, i)
-      .replace(/\?/g, () => String.fromCharCode(varCode++));
-
-    assert(varCode <= 0xffff, 'Out of vars!');
-
-    debug({ seg });
-
-    const m = new Map();
+    const seg = bc.substr(0, len).split('');
 
     let hit = true;
 
     for (let i = 0; i < bc.length; i++)
     {
-      const bcChar = bc.charAt(i);
-      const aChar = seg.charAt(i % seg.length);
+      if (bc[i] === '?') { continue; }
 
-      if (bcChar === aChar || bcChar === '?') { continue; }
-
-      if (aChar > 'z')
+      if (seg[i % len] === '?')
       {
-        if (! m.has(aChar))
-        {
-          m.set(aChar, bcChar);
-          continue;
-        }
-        if (m.get(aChar) !== bcChar)
-        {
-          hit = false;
-          break;
-        }
+        seg[i % len] = bc[i];
       }
-      else if (bcChar !== aChar)
+      else if (bc[i] !== seg[i % len])
       {
         hit = false;
         break;
       }
     }
 
-    if (hit)
-    {
-      debug(m);
-      debug('shortest:', seg, 'length:', seg.length);
-      return seg.length;
-    }
+    if (hit) { return len; }
   }
   return -1;
 }
