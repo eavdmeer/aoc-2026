@@ -1,6 +1,5 @@
 #!/usr/bin/env node
 
-import assert from 'node:assert/strict';
 import * as fs from 'fs/promises';
 import makeDebug from 'debug';
 
@@ -16,7 +15,7 @@ function shortest(bc)
 {
   for (let len = 1; len <= bc.length; len++)
   {
-    const seg = bc.substr(0, len).split('');
+    const seg = bc.slice(0, len).split('');
 
     let hit = true;
 
