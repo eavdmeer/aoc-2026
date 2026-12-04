@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import assert from 'node:assert/strict';
 import * as fs from 'fs/promises';
 import makeDebug from 'debug';
 
@@ -13,33 +14,15 @@ if (process.argv[2])
 
 function shortest(bc)
 {
-  let seg;
   for (let i = 1; i <= bc.length; i++)
   {
     let varCode = 1 + 'z'.charCodeAt(0);
 
-    seg = bc
+    const seg = bc
       .substr(0, i)
       .replace(/\?/g, () => String.fromCharCode(varCode++));
 
-    if (varCode >= 0xffff)
-    {
-      console.log('ASSERT! Out of vars!');
-      return -1;
-    }
-
-    /*
-    const vars = [ 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K',
-      'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X',
-      'Y', 'Z' ];
-    seg = bc.substr(0, i).replace(/\?/g, () => vars.shift());
-
-    if (vars.length === 0)
-    {
-      console.log('ASSERT! Out of vars!', seg);
-      return -1;
-    }
-    */
+    assert(varCode <= 0xffff, 'Out of vars!');
 
     debug({ seg });
 
