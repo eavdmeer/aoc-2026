@@ -62,23 +62,27 @@ function compileButton(btn)
 
   if (/^\d$/.test(btn))
   {
-    return value => value * 10 + Number(btn);
+    const num = Number(btn);
+    return value => value * 10 + num;
   }
 
   if (/^\*\d$/.test(btn))
   {
-    return value => value * Number(btn[1]);
+    const factor = Number(btn[1]);
+    return value => value * factor;
   }
 
   if (/^\/\d$/.test(btn))
   {
-    return value => Math.floor(value / Number(btn[1]));
+    const divisor = Number(btn[1]);
+    return value => Math.floor(value / divisor);
   }
 
   if (/^\d->\d$/.test(btn))
   {
-    return value => replaceDigitArithmetic(value, Number(btn[0]),
-      Number(btn[3]));
+    const from = Number(btn[0]);
+    const to = Number(btn[3]);
+    return value => replaceDigitArithmetic(value, from, to);
   }
 
   return () => 0;
