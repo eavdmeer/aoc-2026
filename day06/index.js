@@ -86,7 +86,6 @@ function shortestPath(m, src, dst)
 function solve1()
 {
   debug({ corners });
-  console.log({ corners });
 
   assert(corners.length === 4, 'Unable to find the mesh corners!');
 
@@ -149,7 +148,7 @@ function solve1()
 
 function solve2()
 {
-  console.log([
+  debug([
     shortestPath(connections, corners[0], corners[1]),
     shortestPath(connections, corners[0], corners[2]),
     shortestPath(connections, corners[0], corners[3])
