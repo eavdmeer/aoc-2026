@@ -4,11 +4,21 @@ import assert from 'node:assert/strict';
 import * as fs from 'fs/promises';
 import makeDebug from 'debug';
 import { MinPriorityQueue } from '@datastructures-js/priority-queue';
+import util from 'node:util';
 
 const debug = makeDebug('day06');
 
 const connections = new Map();
 const corners = [];
+
+function dump(...args)
+{
+  console.log(util.inspect(...args, {
+    maxArrayLength: null,
+    depth: null,
+    colors: false
+  }));
+}
 
 if (process.argv[2])
 {
@@ -80,7 +90,7 @@ function solve1()
 
   assert(corners.length === 4, 'Unable to find the mesh corners!');
 
-  const method = 1;
+  const method = 3;
 
   if (method === 1)
   {
@@ -105,6 +115,35 @@ function solve1()
     paths.sort((a, b) => b.d - a.d);
     const { path, d } = paths[0];
     return path[d / 2];
+  }
+  else if (method === 3)
+  {
+    function clearFromMap(m, v)
+    {
+      // Delete node from the map
+      m.delete(v);
+      // Delete node from connections of other nodes
+      for (const [ , s ] of m) { s.delete(v); }
+    }
+
+    // Preserve the global map
+    const localmap = new Map(connections);
+
+    while (localmap.size > 1)
+    {
+      // Remove all nodes with 2 (corners) or 3 (edges) vertices.
+      const clear = [];
+      for (const [ id, dsts ] of connections)
+      {
+        if (dsts.size < 4) { clear.push(id); }
+      }
+      clear.forEach(c => clearFromMap(localmap, c));
+    }
+
+    assert(localmap.size === 1, 'Unable to find the center!');
+
+    // Whatever we are left with is the center.
+    return Array.from(localmap.keys())[0];
   }
 }
 
