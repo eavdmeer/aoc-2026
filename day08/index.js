@@ -48,6 +48,39 @@ function solve1(data)
   return decoder.decode(buffer.slice(start - 1, start + length - 1));
 }
 
+function getTotalLength(steps, seed)
+{
+  const triangle = Math.floor(steps * (steps + 1) / 2);
+  return seed.length + triangle;
+}
+
+function getStepCount(pos, seed)
+{
+  const offset = pos - seed.length;
+  const root = Math.floor(Math.sqrt(8 * offset));
+  return Math.floor((1 + root) / 2);
+}
+
+function buildPassword(seed, start, length)
+{
+  const chars = [];
+  for (let i = 0; i < length; i++)
+  {
+    let cursor = start + i;
+    while (cursor > seed.length)
+    {
+      const step = getStepCount(cursor, seed);
+      const totalLen = getTotalLength(step, seed);
+      cursor = step + totalLen - cursor;
+    }
+    if (cursor > 0)
+    {
+      chars.push(seed[cursor - 1]);
+    }
+  }
+  return chars.join('');
+}
+
 function solve2(data)
 {
   debug({ data });
@@ -56,26 +89,7 @@ function solve2(data)
 
   debug({ seed, start, length });
 
-  const totalPassLength = (n, s) => s.length + Math.floor(n * (n + 1) / 2);
-  const stepCount = (p, s) => Math.floor(
-    (1 + Math.floor(Math.sqrt(8 * (p - s.length)))) / 2);
-  const getPassword = (s, pos, len) =>
-  {
-    const password = [];
-    for (let i = 0; i < len; i++)
-    {
-      let charPos = pos + i;
-      while (charPos > seed.length)
-      {
-        const step = stepCount(charPos, seed);
-        charPos = step + totalPassLength(step, seed) - charPos;
-        password.push(seed[charPos - 1]);
-      }
-    }
-    return password.filter(v => v).join('');
-  };
-
-  return getPassword(seed, 100000000000000 + start, length);
+  return buildPassword(seed, 100000000000000 + start, length);
 }
 
 export default async function day08(target)
