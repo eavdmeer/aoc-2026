@@ -146,4 +146,6 @@ This larger mainboard would take 2663193 microseconds to print.
 
 Figure out how to fully repair every damaged trace in the soft serve machine's mainboard. How many microseconds would it take to print?
 
+Your puzzle answer was 8717485859.
 
+Both parts of this puzzle are complete! They provide two gold stars: **
