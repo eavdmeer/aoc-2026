@@ -71,10 +71,72 @@ function solve1(data)
   return data.reduce((a, area) => a * minMoves(area.map(v => [ ...v ])), 1);
 }
 
+function minBCMoves(area)
+{
+  const cols = area[0].length;
+  const rows = area.length;
+  debug({ rows, cols });
+
+  const robots = [];
+
+  for (let r = 0; r < rows; r++)
+  {
+    for (let c = 0; c < cols; c++)
+    {
+      if (area[r][c] === '@')
+      {
+        robots.push([ r, c ]);
+        area[r][c] = '.';
+      }
+    }
+  }
+
+  const queue = new MinPriorityQueue(v => v.length);
+
+  queue.push({
+    cmds: [],
+    bots: robots.map(v => [ ...v ]),
+    length: 0,
+    seen: new Set() });
+
+  while (queue.size())
+  {
+    const { cmds, bots, length, seen } = queue.dequeue();
+
+    // Solution condition
+    if (bots.every(([ r, c ]) => area[r][c] === 'S'))
+    {
+      debug({ cmds, length: cmds.length });
+      return cmds.length;
+    }
+
+    // Crystal collision detection
+    if (bots.some(([ r, c ]) => area[r][c] === '#'))
+    {
+      continue;
+    }
+    const key = bots.map(([ r, c ]) => `${r},${c}`).join('-');
+
+    if (seen.has(key)) { continue; }
+    seen.add(key);
+
+    queue.push({ cmds: [ 'D', ...cmds ], bots: bots.map(([ r, c ]) =>
+      [ area[r + 1][c] === '#' ? r : r + 1, c ]), length: length + 1, seen });
+    queue.push({ cmds: [ 'U', ...cmds ], bots: bots.map(([ r, c ]) =>
+      [ area[r - 1][c] === '#' ? r : r - 1, c ]), length: length + 1, seen });
+    queue.push({ cmds: [ 'R', ...cmds ], bots: bots.map(([ r, c ]) =>
+      [ r, area[r][c + 1] === '#' ? c : c + 1 ]), length: length + 1, seen });
+    queue.push({ cmds: [ 'L', ...cmds ], bots: bots.map(([ r, c ]) =>
+      [ r, area[r][c - 1] === '#' ? c : c - 1 ]), length: length + 1, seen });
+  }
+
+  throw new Error('No solution!');
+}
+
 function solve2(data)
 {
   debug({ data });
-  return 0;
+  return data.reduce((a, area) => a * minBCMoves(area.map(v => [ ...v ])), 1);
 }
 
 export default async function day10(target)
@@ -97,14 +159,14 @@ export default async function day10(target)
   {
     throw new Error(`Invalid part 1 solution: ${part1}. Expecting; ${sol1a}`);
   }
-  const sol1b = 0;
+  const sol1b = 47145369600;
   if (target === 'data.txt' && part1 !== sol1b)
   {
     throw new Error(`Invalid part 1 solution: ${part1}. Expecting; ${sol1b}`);
   }
 
   const part2 = solve2(data);
-  const sol2a = 0;
+  const sol2a = 21 * 16 * 34;
   if (target.includes('example') && part2 !== sol2a)
   {
     throw new Error(`Invalid part 2 solution: ${part2}. Expecting; ${sol2a}`);
