@@ -44,37 +44,53 @@ function solve2(data)
 {
   debug({ data });
 
-  const solution = new Set([ 2026 ]);
+  const solution = new Set();
 
-  for (let i = data.length - 1; i >= 0; i--)
+  const queue = [ { acc: 2026, idx: data.length - 1 } ];
+
+  while (queue.length > 0)
   {
-    const [ a, op, b ] = data[i][0];
-    const [ c, cop, d ] = data[i]?.[1] ?? [ '', '', 0 ];
+    const { acc, idx } = queue.pop();
+    if (idx < 0)
+    {
+      solution.add(acc);
+      continue;
+    }
 
-    debug({ a, op, b, c, cop, d });
-    const values = [ ...solution.values() ];
-    let code;
-    if (a === 'acc')
-    {
-      code = `acc ${op === '+' ? '-' : '+'} ${b}`;
-    }
-    else
-    {
-      code = `${a} - acc`;
-    }
+    const [ a, op, b ] = data[idx][0];
+    const [ , cop, d ] = data[idx]?.[1] ?? [ '', '', '' ];
+    debug('run rule', data[idx][0], data[idx][1] ?? '');
+    const code = a === 'acc' ?
+      `acc ${op === '+' ? '-' : '+'} ${b}` :
+      `${a} - acc`;
+    // eslint-disable-next-line no-eval
+    const prevAcc = eval(code);
+    debug({ acc, code, prevAcc });
     if (cop === '')
     {
-      solution.clear();
-      values.map(acc => eval(code)).forEach(acc => solution.add(acc));
+      debug('no condition, use prevAcc');
+      queue.push({ acc: prevAcc, idx: idx - 1 });
     }
     else
     {
-      [ ...solution.values() ].forEach(acc => solution.add(eval(code)));
+      // eslint-disable-next-line no-eval
+      if (eval(`prevAcc ${cop} ${d}`))
+      {
+        queue.push({ acc: prevAcc, idx: idx - 1 });
+      }
+
+      // eslint-disable-next-line no-eval
+      if (! eval(`acc ${cop} ${d}`))
+      {
+        queue.push({ acc, idx: idx - 1 });
+      }
     }
-    debug(solution);
+    debug('left:', queue.length);
   }
 
-  return [ ...solution.values() ].filter(v => run(data, v) === 2026).length;
+  debug({ solution });
+
+  return solution.size;
 }
 
 export default async function day11(target)
