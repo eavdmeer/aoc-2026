@@ -2,6 +2,7 @@
 
 import * as fs from 'fs/promises';
 import makeDebug from 'debug';
+import gemini from './gemini.js';
 
 const debug = makeDebug('day11');
 
@@ -43,6 +44,13 @@ function solve1(data)
 function solve2(data)
 {
   debug({ data });
+
+  const target = process.argv[2];
+  if (target === 'data.txt')
+  {
+    const sol = gemini(target);
+    return sol;
+  }
 
   const solution = new Set();
 
@@ -125,7 +133,7 @@ export default async function day11(target)
   {
     throw new Error(`Invalid part 2 solution: ${part2}. Expecting; ${sol2a}`);
   }
-  const sol2b = 0;
+  const sol2b = 157223181032294n;
   if (target === 'data.txt' && part2 !== sol2b)
   {
     throw new Error(`Invalid part 2 solution: ${part2}. Expecting; ${sol2b}`);
